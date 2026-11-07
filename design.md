@@ -4,12 +4,20 @@ Apply these to everything you design or build. They override your own defaults a
 habits. When something isn't covered here, pick the closest existing token or pattern
 instead of inventing a new one.
 
+This is a self-contained, framework-agnostic guide: the tokens are plain CSS, and every
+component can be built in any UI library. It describes a dark, dense product dashboard:
+a fixed sidebar, a centred content column, cards and lists, forms, tables and overlays.
+
 ## 1. Principles
 - **Tool, not a landing page.** The interface is used every day to get things done. It
   should feel calm, precise and quick to scan, never decorated or "marketing".
 - **Dark, flat, quiet.** Near-black surfaces with thin translucent white layers on top.
   Exactly one accent colour, used sparingly so it always means "this is the action" or
-  "you are here".
+  "you are here". The working interface is dark only; marketing sites may keep a
+  light/dark toggle.
+- **One system across the interface.** The dashboard, account pages, forms and admin use
+  the same shell, components, spacing and motion. A change to one lands in all of them in
+  the same batch; only the accent and the logo change.
 - **Phone first.** Every screen must feel made for a phone, then grow into tablet and
   desktop. "It also works on mobile" is not enough.
 - **Content over chrome.** Whitespace does the grouping. Remove every border, box,
@@ -32,8 +40,8 @@ component. The interface is dark-only.
   --accent-hover: #1e40af;  /* fill on hover (800) */
   --accent-text:  #3b82f6;  /* the accent as text, icon or focus ring on dark (500) */
   --accent-glow:  #60a5fa;  /* loading bar, hovered accent text (400) */
-  --accent-soft:  color-mix(in srgb, var(--accent) 10%, transparent);      /* active nav row, accent callout */
-  --accent-tint:  color-mix(in srgb, var(--accent) 15%, transparent);      /* chart area, accent badges */
+  --accent-soft:  color-mix(in srgb, var(--accent) 10%, transparent);      /* accent callout, selected segmented choice */
+  --accent-tint:  color-mix(in srgb, var(--accent) 15%, transparent);      /* chart area */
   --accent-edge:  color-mix(in srgb, var(--accent) 20%, transparent);      /* active outline */
   --accent-icon:  color-mix(in srgb, var(--accent-text) 50%, transparent); /* active nav icon */
 
@@ -99,12 +107,16 @@ and nothing outside the accent tokens changes.
     use ≈ 0.75.
   - glow: one step lighter than text.
   - soft / tint / edge / icon: color-mix, as in the tokens.
-- **What follows the accent:** the filled primary button, links, the active nav row and
-  its icon, the active tab underline, focus rings, on-states of toggles, checkboxes and
+- **What follows the accent:** the filled primary button, links, the active nav label and
+  icon, the active tab underline, focus rings, on-states of toggles, checkboxes and
   radios, progress bar fills, the top loading bar, accent callouts, stat values and
-  single-series charts.
+  single-series charts. The sidebar's sliding pill stays neutral (--raise).
 - **What never follows it:** status colours, text and surface colours, logos and other
   content imagery.
+- **Functional action tints:** a dense toolbar may give each action a soft 10% tint of
+  an existing accent or status colour (create, upload, search, trash, settings) so the
+  actions are told apart at a glance. These tints label actions; they are not a second
+  accent. Never use them as page or button fills.
 - **The picker:** one select. Each preset shows a 12px round swatch of its fill before
   its name, with the default first ("Blue (default)"). The last option, "Custom colour",
   reveals a colour picker. Its helper text says that a colour too light for white text
@@ -158,6 +170,8 @@ and nothing outside the accent tokens changes.
   - From 1024px up: a fixed 256px sidebar on --sidebar, with content to its right.
   - Below 1024px: the sidebar becomes a slide-in drawer opened from a menu icon button
     in a slim top bar.
+  - The sidebar is the same on every page: 256px, one shared sliding pill for the nav
+    rows (§9), 24px icons with a 10px label gap and 14px horizontal inset.
   - Content is capped at 1280px and centred within the content area.
 - **Page structure, top to bottom:**
   1. Breadcrumbs (optional).
@@ -171,6 +185,8 @@ and nothing outside the accent tokens changes.
   only from 768px up.
 - **No horizontal page scroll** at any width. Wide content (code, tables) scrolls inside
   its own container.
+- **Toolbars:** stay on one row from 768px up and wrap only on phones. Enforce this in CSS
+  with a media query, not with a JS breakpoint, so the first paint cannot flash two rows.
 - **No dead space:** if a layout leaves an empty area, fill it with useful related
   information (usage, status, recent activity, a short help card) or tighten the layout.
   Don't stretch a single item across the screen or leave half the screen empty.
@@ -195,11 +211,12 @@ they are decoration.
 **Style**
 - Use one outline icon set throughout (e.g. Tabler or Heroicons outline), stroke 1.75,
   currentColor. Never mix sets, mix filled and outline icons, or use emoji as icons.
-- Sizes: 20px in nav, icon buttons and toolbars. 16px inside buttons, inputs, menus,
-  badges and dense rows. 24px only for a callout's status icon. 32px only for an empty
-  state.
-- Colour: icons take the colour of their text. Only status icons use status colours,
-  and only active nav icons use the accent (--accent-icon).
+- Sizes: 24px in the sidebar nav and a callout's status icon; 20px in icon buttons and
+  toolbars; 16px inside buttons, inputs, menus, badges and dense rows; 32px only for an
+  empty state.
+- Colour: icons take the colour of their text. Only status icons use status colours, and
+  only active nav icons use the accent (--accent-icon). The dense toolbar is the one
+  exception: each action icon takes the colour of its tile's accent or status tint (§9).
 - Gap between icon and label: 8px (10px in nav rows), vertically centred on the text.
 - Within one group (a nav, a menu, a toolbar), either every item has an icon or none does.
 
@@ -224,7 +241,7 @@ they are decoration.
 
 **Where they don't**
 - Decoration: icons in coloured boxes or circles, oversized hero icons, illustrations,
-  background glyphs.
+  background glyphs. The dense toolbar's functional action tints are the one exception.
 - An icon on every section heading, card title or stat label.
 - Icon-only buttons for rare or ambiguous actions. If the meaning isn't instantly clear,
   use a text button.
@@ -250,6 +267,8 @@ they are decoration.
 - Buttons size to their content. They are full-width only as the single submit button of
   a phone form.
 - Button groups: 8px gap, primary last (right) in dialogs, first (left) under forms.
+- Dense toolbar actions are the one exception to the pill: 36px rounded rectangles with
+  an 8px radius, matching the icon tiles (§9).
 
 ### Form controls
 - **Input / textarea / select:**
@@ -282,13 +301,19 @@ they are decoration.
 
 ### Navigation
 - **Sidebar rows:**
-  - 44px min-height, 8px × 14px padding, --radius-md.
-  - A 20px icon in --text-faint, a 10px gap, then the 14px --text-body label.
-  - Hover: --raise with a white label and a --text-body icon.
-  - Active: --accent-soft background, --accent-text label, --accent-icon icon.
+  - 44px min-height, 8px × 14px padding, --radius-md; a 24px icon in --text-faint,
+    a 10px gap, then the 14px/500 --text-body label.
+  - The rows themselves stay transparent. One shared pill (--raise fill, 1px --hairline
+    border, --radius-md) slides between them over 220ms
+    cubic-bezier(0.16, 1, 0.3, 1), following the hovered row and returning to the active
+    row when the pointer leaves; only the row under the pill reads bright.
+  - Active: --accent-text label and --accent-icon icon while the pill rests on it. While
+    another row is hovered, the active row dims to --text-body with a --text-faint icon.
+  - When the active page is inside a folded group, the group's own row carries the pill.
 - **Groups:** a 12px/500 --text-muted group label (no icon). Expandable groups have a
-  chevron at the end. Rarely used pages go in a collapsed "More" group at the bottom.
-  Keep the visible list short: everyday pages first.
+  chevron at the end. Keep the visible list short: everyday pages first, then one
+  collapsed "More" group for rarely used pages; account settings and the admin area come
+  last. Use the same icon set and the same order everywhere.
 - **Breadcrumbs:** an inline pill on --raise, --radius-md, 8px × 16px padding, 13px
   --text-muted, current page in white, "/" or chevron separators in --text-faint.
 - **Tabs (contained):**
@@ -301,6 +326,40 @@ they are decoration.
   --accent-text bottom border and an --accent-text label.
 - **Pagination:** previous/next chevron icon buttons plus page numbers as 36px text
   buttons. The current page sits on --raise-2. Show "1–20 of 134" in --text-muted.
+
+### Dense toolbars
+- A dense toolbar stays on one row from 768px up and wraps only on phones; enforce nowrap
+  in CSS with a media query, not a JS breakpoint, so the first paint cannot flash two
+  rows.
+- Put the actions at the end of the header in a predictable order: create actions first,
+  then upload/import, then search, then overflow, then settings. Settings is always the
+  rightmost.
+- Icon-only header actions are 36×36 square tiles with --radius-sm and a soft 10% tint of
+  an existing accent or status colour; the icon carries the colour. No solid fills, and
+  settings uses the same tile shape as the rest. This is the one toolbar where tinted
+  icon tiles are allowed: they tell actions apart at a glance, they are not decoration.
+- Labelled upload/import buttons use the same borderless 36px rounded rectangle and 8px
+  radius as the icon tiles, not a pill. They keep their labels until search opens; then
+  they collapse to 36×36 icon-only tiles (the label fades and its width goes to zero over
+  220ms) so the search field gets the room.
+- Search is an icon button towards the right of the action group, before overflow and
+  settings. Clicking it expands the input to its left, up to 32rem, taking the remaining
+  width; the input has no blue focus ring, because the expansion is the cue.
+- Put view switches (list/tree, grid/table) inside the settings popover, not in the
+  header. Cross-fade the content with a 6px blur over 280ms when the view changes.
+
+### Threads and comments
+- A list item (a post, issue, ticket or suggestion) opens as its own page, never a modal
+  or an inline expansion.
+- Header: title, status badge, author row (avatar, name, badges), then the body. A cover
+  image or concept art sits at the top, full width and capped to the content column.
+- Comments are plain-text rows, 8px apart, with the author and badges on the first line.
+  An official reply carries a "Staff" badge in that row. No nested comment trees.
+- Counts (votes, comments) are quiet meta, not stat tiles.
+- Destructive actions are icon buttons where the thing lives: a page-level trash sits
+  top-right; a reply's trash sits in its row. They open a confirmation and are never red
+  text buttons in the body.
+- Lists are row cards, not tables. A create action uses a plus icon; View uses an eye.
 
 ### Content containers
 - **Card / section:** --raise, --radius-lg, 24px padding, no border, no shadow.
@@ -347,10 +406,13 @@ they are decoration.
     top-aligned with the heading.
   - Use at most one per view. System banners that stack (announcements, connection
     errors) sit 16px apart.
-- **Badge:** --radius-sm, 4px × 8px padding, 12px/600.
+- **Badge:** --radius-sm, 4px × 8px padding, 12px/600, sentence case, never solid.
   - Neutral: --raise-2 background with #f3f4f6 text.
-  - Status: the status text colour on a 15% tint of that status colour, always with a
+  - Status: the status text colour on a 10% tint of that status colour, always with a
     word ("Running", "Failed"), optionally with a 12px status icon before it.
+  - Configured badge: a badge may have a configured label and colour. Use a 10% tint of
+    the configured colour and its text tone, keep the label short and sentence case, and
+    never make it solid.
 - **Code / console / logs:** --bg-bottom background, --radius-md, 16px padding, 13px
   JetBrains Mono, line height 1.6. Scrolls inside itself, with a copy icon button
   top-right.
@@ -402,18 +464,20 @@ Every interactive element defines all of these states, using the tokens above:
 |---|---|
 | Default | as specified per component |
 | Hover | one step up the surface ramp (transparent → --raise → --raise-2 → --raise-3) or the accent hover; icons brighten with their text; no movement |
-| Focus-visible | 2px --accent-text ring, never removed |
+| Focus-visible | 2px --accent-text ring, never removed (the dense toolbar search uses its expansion as the cue) |
 | Pressed | `scale(0.97)` on buttons only |
-| Selected / active | --accent-soft background + --accent-text label + --accent-icon icon, or an --accent-text underline for tabs |
+| Selected / active | The shared nav pill sits on the row (neutral --raise) with an --accent-text label and --accent-icon icon; it dims to --text-body while another row is hovered. Elsewhere --accent-soft + --accent-text, or an --accent-text underline for tabs |
 | Disabled | 50% opacity, no hover, `not-allowed` cursor, still readable |
 | Loading | spinner inside the control, width preserved, disabled |
 | Error | --danger-text ring or text with an error icon and a message |
 
 ## 11. Motion
 - 150ms ease for colour, background and border. 200ms for toggles, drawers and
-  expanding groups. 100ms for press.
+  expanding groups. 220ms cubic-bezier(0.16, 1, 0.3, 1) for the sidebar's sliding pill.
+  100ms for press.
 - Modals and menus fade in and scale from 0.98 to 1 over 150ms. Chevrons rotate 180°
-  over 200ms when a group expands.
+  over 200ms when a group expands. A view switch cross-fades its content with a 6px
+  blur over 280ms.
 - No hover lift, bounce, parallax, entrance animation for content, or looping
   animation (except spinners and skeleton pulse).
 - Respect `prefers-reduced-motion`: remove the scale and transform effects and keep
@@ -450,8 +514,10 @@ Every interactive element defines all of these states, using the tokens above:
 ## 14. Accessibility
 - Text contrast at least 4.5:1, large text and UI parts at least 3:1. --accent-text
   exists for this: never use --accent as text on dark surfaces.
-- A visible focus-visible ring on every interactive element. Logical tab order. No
-  keyboard traps; modals trap focus and return it on close.
+- A visible focus state on every interactive element, normally the 2px --accent-text
+  ring. Logical tab order. No keyboard traps; modals trap focus and return it on close.
+  The dense toolbar search is the one exception: its expansion and caret are the focus
+  cue, not a blue ring.
 - Use semantic elements: real `<button>`, `<a>`, `<label>`, `<table>` and heading
   levels in order.
 - Every icon-only control has an `aria-label` and a tooltip. Icons next to a visible
@@ -514,6 +580,12 @@ Every interactive element defines all of these states, using the tokens above:
 ## 17. Before you finish, check
 - [ ] Every colour comes from a token, and changing the accent setting alone re-themes
       everything accent-coloured.
+- [ ] Every surface — dashboard, account pages, forms and admin — uses the same shell
+      and component language; the working interface has no light theme.
+- [ ] Sidebar rows share one sliding pill, the active row dims while another is hovered,
+      and nav icons are 24px with a 10px gap.
+- [ ] A dense toolbar stays on one row from 768px up without a first-paint flash;
+      settings is the rightmost tile and view switches live in its popover.
 - [ ] At most one filled accent button is visible in any view, and red fills only appear
       in confirmations.
 - [ ] No gradients except the page background and the tab strip, and no glows, blobs,
