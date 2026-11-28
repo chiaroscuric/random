@@ -12,9 +12,12 @@ a fixed sidebar, a centred content column, cards and lists, forms, tables and ov
 - **Tool, not a landing page.** The interface is used every day to get things done. It
   should feel calm, precise and quick to scan, never decorated or "marketing".
 - **Dark, flat, quiet.** Near-black surfaces with thin translucent white layers on top.
-  Exactly one accent colour, used sparingly so it always means "this is the action" or
-  "you are here". The working interface is dark only; marketing sites may keep a
-  light/dark toggle.
+  Exactly one accent colour (blue by default), used sparingly so it always means "this is
+  the action" or "you are here". The working interface is dark only; marketing sites may
+  keep a light/dark toggle.
+- **The accent is an accent only.** Surfaces, borders and text stay plain grey. Never tint
+  a surface, card or page toward the accent: tinted surfaces read as a colour filter over
+  the whole screen.
 - **One system across the interface.** The dashboard, account pages, forms and admin use
   the same shell, components, spacing and motion. A change to one lands in all of them in
   the same batch; only the accent and the logo change.
@@ -35,51 +38,55 @@ component. The interface is dark-only.
 :root {
   color-scheme: dark;
 
-  /* Accent: the single changeable colour (see §3). Default = Tailwind blue. */
-  --accent:       #1d4ed8;  /* fill: filled buttons, active badges, toggles on (Tailwind 700) */
-  --accent-hover: #1e40af;  /* fill on hover (800) */
-  --accent-text:  #3b82f6;  /* the accent as text, icon or focus ring on dark (500) */
-  --accent-glow:  #60a5fa;  /* loading bar, hovered accent text (400) */
+  /* Accent: the single changeable colour (see §3). Default = blue #3a5bff. */
+  --accent:       #3a5bff;  /* fill: filled buttons, active badges, toggles on (white text 5.1:1) */
+  --accent-hover: #2449d8;  /* fill on hover */
+  --accent-text:  #688cfc;  /* the accent as text, icon or focus ring on dark */
+  --accent-glow:  #95b2fd;  /* loading bar, hovered accent text */
   --accent-soft:  color-mix(in srgb, var(--accent) 10%, transparent);      /* accent callout, selected segmented choice */
   --accent-tint:  color-mix(in srgb, var(--accent) 15%, transparent);      /* chart area */
   --accent-edge:  color-mix(in srgb, var(--accent) 20%, transparent);      /* active outline */
   --accent-icon:  color-mix(in srgb, var(--accent-text) 50%, transparent); /* active nav icon */
 
-  /* Surfaces, lowest to highest */
-  --bg-top:    #101319;                 /* page background, top */
-  --bg-bottom: #0b0d10;                 /* page background, bottom; console background */
-  --sidebar:   #1c1e23;
-  --menu:      #181a1e;                 /* dropdowns, popovers, tooltips */
-  --modal:     #1a1c20;                 /* modals, toasts */
+  /* Surfaces, lowest to highest: plain cool greys, never tinted toward the accent */
+  --bg-top:    #111315;                 /* page background, top */
+  --bg-bottom: #0b0c0e;                 /* page background, bottom; console background */
+  --sidebar:   #181a1c;
+  --menu:      #181a1c;                 /* dropdowns, popovers, tooltips */
+  --modal:     #181a1c;                 /* modals, toasts */
+  --surface-2: #292c2f;                 /* secondary buttons */
+  --line:      #414448;                 /* secondary button hover */
   --raise:     rgb(255 255 255 / 0.05); /* cards, sections, list rows, hover */
-  --raise-2:   rgb(255 255 255 / 0.10); /* secondary buttons, badges, active tab, row hover */
-  --raise-3:   rgb(255 255 255 / 0.15); /* secondary button hover, toggle off */
-  --sunken:    rgb(15 17 22 / 0.5);     /* inputs, checkboxes */
+  --raise-2:   rgb(255 255 255 / 0.10); /* badges, active tab */
+  --raise-3:   rgb(255 255 255 / 0.15); /* toggle off */
+  --sunken:    rgb(11 12 14 / 0.5);     /* inputs, checkboxes */
   --hairline:  rgb(255 255 255 / 0.05); /* dividers, input outline */
 
   /* Text */
-  --text:       #ffffff; /* headings, values, labels */
-  --text-body:  #d1d5db; /* body copy, nav labels */
-  --text-muted: #9ca3af; /* descriptions, helper text, meta */
-  --text-faint: #71717a; /* placeholders, axis labels, resting nav icons */
+  --text:       #f8f9fa; /* headings, values, labels */
+  --text-body:  #cbced1; /* body copy, nav labels */
+  --text-muted: #a2a5a9; /* descriptions, helper text, meta */
+  --text-faint: #777b7f; /* placeholders, axis labels, resting nav icons */
 
-  /* Status: never follows the accent */
-  --success: #22c55e;  --success-text: #4ade80;
-  --warning: #f59e0b;  --warning-text: #fbbf24;
-  --danger:  #dc2626;  --danger-text:  #f87171;
-  --info:    #3b82f6;
+  /* Status: never follows the accent. Base = fill; -text = on dark (4.5:1 or more);
+     -soft = the flat background behind status text */
+  --success: #1fb57a;  --success-text: #1fb57a;  --success-soft: #092e1e;
+  --warning: #f2a93b;  --warning-text: #f2a93b;  --warning-soft: #352205;
+  --danger:  #ef4565;  --danger-text:  #fd5973;  --danger-soft:  #43141b;
+  --info:    var(--accent-text);
 
   /* Type */
   --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Radius */
-  --radius-2xs: 4px;     /* checkboxes only */
-  --radius-xs:  6px;     /* dropdown menus, tooltips */
-  --radius-sm:  8px;     /* inputs, badges, icon buttons */
-  --radius-md:  12px;    /* nav rows, tabs, modals, toasts, breadcrumbs, code blocks */
-  --radius-lg:  16px;    /* cards, sections, list rows, callouts, tab strip */
-  --radius-pill: 9999px; /* buttons, progress bars, avatars */
+  --radius-2xs: 4px;      /* checkboxes only */
+  --radius-xs:  6px;      /* dropdown menus, tooltips */
+  --radius-sm:  8px;      /* icon buttons, toolbar tiles */
+  --radius-control: 10px; /* buttons, inputs, selects, badges, segmented choices */
+  --radius-md:  12px;     /* nav rows, tabs, modals, toasts, breadcrumbs, code blocks */
+  --radius-lg:  16px;     /* cards, sections, list rows, callouts, tab strip */
+  --radius-pill: 9999px;  /* toggles, progress bars, avatars */
 }
 
 body {
@@ -93,18 +100,20 @@ body {
 The accent must be changeable from one setting. Changing it re-themes the whole interface,
 and nothing outside the accent tokens changes.
 
-- **Presets** are Tailwind palettes: blue (default), indigo, violet, purple, fuchsia,
-  pink, rose, red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky. Leave out
-  the greys, because a grey accent disappears into the surfaces. Map each palette like
-  this: fill = 700, hover = 800, text = 500, glow = 400. For indigo, violet and purple,
-  500 is too dark to read on the sidebar, so use text = 400 and glow = 300.
+- **The default** is blue: fill #3a5bff, hover #2449d8, text #688cfc, glow #95b2fd
+  (the tokens in §2). Choosing it changes nothing.
+- **Presets** are Tailwind palettes: indigo, violet, purple, fuchsia, pink, rose, red,
+  orange, amber, yellow, lime, green, emerald, teal, cyan, sky. Leave out the greys,
+  because a grey accent disappears into the surfaces. Map each palette like this:
+  fill = 700, hover = 800, text = 500, glow = 400. For indigo, violet and purple, 500 is
+  too dark to read on the sidebar, so use text = 400 and glow = 300.
 - **A custom colour** is used as the fill. Derive the rest in code (JS or server), not by
   eye:
   - fill: the chosen colour. Lower its OKLCH lightness in 0.01 steps until white text on
     it reaches 4.5:1.
   - hover: the fill with OKLCH lightness −0.065 and chroma ×0.85.
-  - text: the same hue at OKLCH lightness ≈ 0.68. If that reads under 4.5:1 on #1c1e23,
-    use ≈ 0.75.
+  - text: the same hue at OKLCH lightness ≈ 0.68, raised in 0.01 steps until it reaches
+    4.5:1 on --sidebar.
   - glow: one step lighter than text.
   - soft / tint / edge / icon: color-mix, as in the tokens.
 - **What follows the accent:** the filled primary button, links, the active nav label and
@@ -252,8 +261,8 @@ they are decoration.
 ### Buttons
 | Type | Look | Hover | Use |
 |---|---|---|---|
-| Primary | pill, 44px min-height, 20px horizontal padding, 14px/500 white on --accent, 1px button shadow | --accent-hover | the single most important action in a view |
-| Secondary | same shape on --raise-2, white text | --raise-3 | every other action |
+| Primary | --radius-control, 44px min-height, 20px horizontal padding, 14px/600 white on --accent, 1px button shadow | --accent-hover | the single most important action in a view |
+| Secondary | same shape, flat --surface-2, white text, no border or ring | --line | every other action |
 | Danger (confirm only) | same shape on --danger, white text | slightly brighter | only as the confirm button inside a destructive confirmation dialog |
 | Text link | --accent-text, no underline | --accent-glow, underline | navigation inside text, low-emphasis actions |
 | Icon button | 36×36px, --radius-sm, transparent, 20px --text-body icon | --raise background, white icon | quick actions per §8 |
@@ -267,14 +276,16 @@ they are decoration.
 - Buttons size to their content. They are full-width only as the single submit button of
   a phone form.
 - Button groups: 8px gap, primary last (right) in dialogs, first (left) under forms.
-- Dense toolbar actions are the one exception to the pill: 36px rounded rectangles with
-  an 8px radius, matching the icon tiles (§9).
+- Sizes: 44px default (20px padding, 14px text), 34px small (14px padding, 13px text),
+  28px extra small (10px padding, 12px text). Use the smaller sizes only in dense rows.
+- Dense toolbar actions are 36px rounded rectangles with an 8px radius, matching the icon
+  tiles (§9).
 
 ### Form controls
 - **Input / textarea / select:**
   - 40px tall, 14px text, 12px horizontal padding.
-  - --sunken background, --radius-sm, 1px --hairline ring. White text; placeholder in
-    --text-faint.
+  - --sunken background, --radius-control, 1px --hairline ring. White text; placeholder
+    in --text-faint. 44px tall on phones.
   - Optional 16px adornment icons in --text-faint: a search magnifier at the start,
     show/hide password, calendar or clear (×) at the end.
   - Focus: 2px --accent-text ring.
@@ -296,7 +307,7 @@ they are decoration.
   fill with a white check. Same focus ring as inputs.
 - **Radio:** 16px circle, same states as the checkbox. Checked: --accent fill with a
   white 6px centre dot.
-- **Segmented choice (2–4 options):** a row of secondary-style pills. The selected pill
+- **Segmented choice (2–4 options):** a row of secondary-style buttons. The selected one
   is --accent-soft with --accent-text.
 
 ### Navigation
@@ -314,7 +325,7 @@ they are decoration.
   chevron at the end. Keep the visible list short: everyday pages first, then one
   collapsed "More" group for rarely used pages; account settings and the admin area come
   last. Use the same icon set and the same order everywhere.
-- **Breadcrumbs:** an inline pill on --raise, --radius-md, 8px × 16px padding, 13px
+- **Breadcrumbs:** an inline strip on --raise, --radius-md, 8px × 16px padding, 13px
   --text-muted, current page in white, "/" or chevron separators in --text-faint.
 - **Tabs (contained):**
   - A strip with a gradient from --raise to transparent (left → right), --radius-lg,
@@ -339,7 +350,7 @@ they are decoration.
   settings uses the same tile shape as the rest. This is the one toolbar where tinted
   icon tiles are allowed: they tell actions apart at a glance, they are not decoration.
 - Labelled upload/import buttons use the same borderless 36px rounded rectangle and 8px
-  radius as the icon tiles, not a pill. They keep their labels until search opens; then
+  radius as the icon tiles, not a 44px button. They keep their labels until search opens; then
   they collapse to 36×36 icon-only tiles (the label fades and its width goes to zero over
   220ms) so the search field gets the room.
 - Search is an icon button towards the right of the action group, before overflow and
@@ -406,10 +417,11 @@ they are decoration.
     top-aligned with the heading.
   - Use at most one per view. System banners that stack (announcements, connection
     errors) sit 16px apart.
-- **Badge:** --radius-sm, 4px × 8px padding, 12px/600, sentence case, never solid.
-  - Neutral: --raise-2 background with #f3f4f6 text.
-  - Status: the status text colour on a 10% tint of that status colour, always with a
-    word ("Running", "Failed"), optionally with a 12px status icon before it.
+- **Badge:** --radius-control, 4px × 8px padding, 12px/600, sentence case, never solid.
+  - Neutral: --raise-2 background with --text.
+  - Status: the status text colour on a 10% tint of that status colour (or its -soft
+    token), always with a word ("Running", "Failed"), optionally with a 12px status icon
+    before it.
   - Configured badge: a badge may have a configured label and colour. Use a 10% tint of
     the configured colour and its text tone, keep the label short and sentence case, and
     never make it solid.
@@ -580,6 +592,8 @@ Every interactive element defines all of these states, using the tokens above:
 ## 17. Before you finish, check
 - [ ] Every colour comes from a token, and changing the accent setting alone re-themes
       everything accent-coloured.
+- [ ] Surfaces, borders and text are plain grey; only accent-coloured parts carry the
+      accent, and nothing is tinted toward it.
 - [ ] Every surface — dashboard, account pages, forms and admin — uses the same shell
       and component language; the working interface has no light theme.
 - [ ] Sidebar rows share one sliding pill, the active row dims while another is hovered,
